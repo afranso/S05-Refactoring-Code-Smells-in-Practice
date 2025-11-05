@@ -1,40 +1,19 @@
-# Section 5 – Refactoring Code Smells in Practice
+# List of Refactoring
 
-This activity is designed to help you practice identifying code smells and applying refactoring patterns to a real codebase in CMPM 121, Game Development Patterns.
+### Renamed unclear variables
 
-## Assignment Instructions
+Any variables that had vague names were renamed to something that fit their role better. Now people will understand what they are used for.
 
-For this assignment, your task is to **analyze and improve the code in `src/main.ts`**:
+### Used helper function to clear repeated code
 
-1. **Identify code smells**: Review the code and look for patterns that may cause maintenance issues, reduce readability, or introduce potential bugs.
-2. **Refactor**: Apply **refactoring patterns** as described in Fowler’s _Refactoring_ book to improve the code.
-3. **Document your work**: Once you have completed your refactoring:
-   - Rewrite this README.md
-   - List the **code smells** you identified
-   - Describe the **refactoring patterns** you applied and how they improved the code
+Any code that was used over and over were moved into a helper function so that we can just call the helper function if the code is needed again. Helps with redeability and to save time if the code is ever needed again.
 
-## Getting Started
+### Replaced magic strings with constants
 
-With Codespaces (or another environment supporting devcontainers):
+Created named constants to avoid literal strings. If I ever need to change that constant's value, I can just change it once instead of searching for it and changing every instance of it.
 
-1. Run `deno task dev` to start the development server
+### Improved semantic naming
 
-Without Codespaces (local VS Code):
+Renamed DOM references to more descriptive names. Similar to change one, these name changes clarify what that reference is pointing to and its purpose in the code. This will help others understand what they are for if they collaborate on the code as well.
 
-1. Install the [Deno](https://docs.deno.com/runtime/getting_started/installation/) runtime.
-2. Install the Deno VS Code extension (must be done only after installing Deno runtime).
-3. Run `./setup-hooks.sh` to enable pre-commit quality checks
-4. Run `deno task dev` to start the development server
-
-The setup script configures Git hooks to automatically run formatting, linting, and type checking before commits.
-
-## Deployment
-
-This project is configured for automatic deployment to GitHub Pages using GitHub Actions.
-
-### Setup GitHub Pages Deployment
-
-1. Go to your repository's Settings → Pages
-2. Under "Source", select "GitHub Actions"
-3. The workflow will automatically deploy on pushes to the `main` branch
-4. Your site will be published at `https://<your-github-username>.github.io/<repository-name>/`
+## Code still retains its original functionality and behaviors
